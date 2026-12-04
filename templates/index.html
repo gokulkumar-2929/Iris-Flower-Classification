@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f7f8f2">
+    <meta name="description" content="IrisIQ - Intelligent Iris Flower Classification using Machine Learning.">
+
+    <title>IrisIQ | Intelligent Flower Classification</title>
+
+    <!-- Flask CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Flask JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">Iris<span>IQ.</span></a>
+
+        <div class="nav-tag">
+            <span class="dot"></span>
+            MACHINE LEARNING PROJECT
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="dot"></span>
+                    INTELLIGENT FLOWER CLASSIFICATION
+                </div>
+
+                <h1>
+                    Discover the identity<br>
+                    behind every <span>petal.</span>
+                </h1>
+
+                <p>
+                    Explore the Iris flower classification system powered by
+                    Machine Learning. Enter the flower measurements and
+                    discover its species instantly.
+                </p>
+
+            </div>
+
+            <div class="hero-art">
+                <div class="hero-glow"></div>
+
+                <img src="{{ url_for('static', filename='virginica.jpg') }}"
+                     alt="Purple Iris flower"
+                     class="hero-flower">
+
+                <span class="floating-petal petal-one">✿</span>
+                <span class="floating-petal petal-two">✧</span>
+            </div>
+
+        </section>
+
+        <section class="workspace">
+
+            <div class="input-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="step">01 / INPUT</span>
+                        <h2>Flower measurements</h2>
+                        <p>Enter the dimensions in centimeters.</p>
+                    </div>
+
+                    <span class="flower-icon" aria-hidden="true">✿</span>
+
+                </div>
+
+                <form id="prediction-form">
+
+                    <div class="input-grid">
+
+                        <div class="field">
+                            <label for="sepal_length">Sepal Length</label>
+                            <div class="input-wrap">
+                                <input type="number" id="sepal_length"
+                                       step="0.1" min="0.1" max="10"
+                                       placeholder="5.1" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="sepal_width">Sepal Width</label>
+                            <div class="input-wrap">
+                                <input type="number" id="sepal_width"
+                                       step="0.1" min="0.1" max="10"
+                                       placeholder="3.5" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="petal_length">Petal Length</label>
+                            <div class="input-wrap">
+                                <input type="number" id="petal_length"
+                                       step="0.1" min="0.1" max="10"
+                                       placeholder="1.4" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="petal_width">Petal Width</label>
+                            <div class="input-wrap">
+                                <input type="number" id="petal_width"
+                                       step="0.1" min="0.1" max="10"
+                                       placeholder="0.2" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <button type="submit" id="predict-btn">
+                            Predict Species <span>→</span>
+                        </button>
+
+                        <button type="reset" class="reset-btn">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="result-card" id="result-card">
+
+                <span class="step">02 / PREDICTION</span>
+
+                <div id="empty-state">
+
+                    <div class="empty-flower">
+                        <span>✿</span>
+                        <span class="mini-spark spark-one">✧</span>
+                        <span class="mini-spark spark-two">✦</span>
+                    </div>
+
+                    <h2>Awaiting discovery</h2>
+
+                    <p>
+                        Your prediction will appear here once
+                        you submit the flower measurements.
+                    </p>
+
+                    <div class="decorative-line">
+                        <span></span> ✿ <span></span>
+                    </div>
+
+                </div>
+
+                <div id="prediction-result" hidden>
+
+                    <img id="flower-image"
+                         class="flower-result-image"
+                         src=""
+                         alt="Predicted Iris flower"
+                         hidden>
+
+                    <span class="result-label">
+                        IDENTIFIED SPECIES
+                    </span>
+
+                    <h2 id="species-name">Iris Setosa</h2>
+
+                    <div class="score-area">
+
+                        <div class="score-heading">
+                            <span>Neighbor vote match</span>
+                            <strong id="match-score">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div id="progress-bar"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="success-message">
+                        <span>✓</span>
+                        Classification completed successfully
+                    </div>
+
+                </div>
+
+                <div id="error-message"
+                     class="error-message"
+                     role="alert"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <span>IRISIQ © 2026</span>
+            <span>Powered by K-Nearest Neighbors</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
